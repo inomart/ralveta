@@ -1,0 +1,10 @@
+{
+  "description": "Explore metal fences, gates, automation, and concrete foundation services across Lithuania, view completed projects, and request a tailored quote from Ralveta.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
