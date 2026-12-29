@@ -212,7 +212,7 @@ export default function App() {
           <SectionLabel>Galerija</SectionLabel>
           <div className="mb-9 grid gap-5 lg:mb-12 lg:grid-cols-[1.55fr_1fr] lg:items-end">
             <h2 className={heading}>Atlikti darbai</h2>
-            <p className="max-w-[28rem] text-base leading-relaxed text-muted lg:justify-self-end">Kol ruošiame savo darbų galeriją, čia pateikiame iliustracinius tvorų, vartų ir betonavimo pavyzdžius.</p>
+            <p className="max-w-[28rem] text-base leading-relaxed text-muted lg:justify-self-end">Mūsų atliktų darbų pavyzdžiai.</p>
           </div>
           <div className="grid gap-x-5 gap-y-8 md:grid-cols-[1.25fr_1fr_1fr]">
             {projects.map(({ name, tag, image }, i) => <button key={name} className="group w-full text-left" onClick={() => {
