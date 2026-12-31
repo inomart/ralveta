@@ -71,22 +71,15 @@ function SectionLabel({ children }: { children: string }) {
   return <div className={`${label} mb-5 flex items-center gap-3`}><span aria-hidden="true" className="h-3.5 w-px bg-bronze/75" />{children}</div>
 }
 
+const serviceImages = [
+  { src: '/images/tvora01.jpg', alt: 'Rombo, tvoralenčių ir segmentinės tvoros' },
+  { src: '/images/vartai02.jpg', alt: 'Kiemo vartai ir vartų automatika' },
+  { src: '/images/betonavimas03.jpg', alt: 'Stulpų, bortelių, vartų banketės ir atraminės sienutės betonavimas' },
+]
+
 function ServiceDrawing({ index }: { index: number }) {
-  return <svg viewBox="0 0 320 132" fill="none" aria-hidden="true" className="h-[125px] w-full" stroke="currentColor" strokeWidth="1.35">
-    <path opacity=".28" d="M18 111h284M25 115h270M42 27v83m236-83v83" strokeDasharray="3 4" />
-    {index === 0 && <>
-      <path d="M49 106V35h8v71m206 0V35h8v71M57 49h206m-206 45h206" />
-      {Array.from({ length: 19 }, (_, i) => <path key={i} d={`M${65 + i * 10.5} 42v59`} />)}
-    </>}
-    {index === 1 && <>
-      <path d="M47 108V36h10v72m206 0V36h10v72M57 43h206v58H57zM160 43v58m-7-31v8m14-8v8" />
-      {[51, 59, 67, 75, 83, 91].map(y => <path key={y} d={`M58 ${y}h94m16 0h94`} />)}
-    </>}
-    {index === 2 && <>
-      <path d="m44 81 75-31h153l-58 31H44Zm0 0v24h170l58-32V50M214 81v24m-136 0V81m58 24V81m37 24V81m58-9H66m182-9H87m178-9H110M140 50V33h6v17m61 0V32h6v18m-67-12h61" />
-      <path d="m226 90 30-16m-196 21h7m29 0h20m35 0h9m25 0h16" opacity=".55" />
-    </>}
-  </svg>
+  const img = serviceImages[index]
+  return <img src={img.src} alt={img.alt} loading="lazy" className="aspect-[3/2] w-full object-contain" />
 }
 
 function Photo({ src, alt, hero = false }: { src: string; alt: string; hero?: boolean }) {
@@ -181,7 +174,7 @@ export default function App() {
           </div>
           <div className="grid gap-px border border-line bg-line md:grid-cols-3">
             {services.map(({ name, description, items }, i) => <article key={name} className="flex flex-col bg-paper p-5 sm:p-7">
-              <div className="mb-6 bg-stone px-3 pt-8 text-bronze">
+              <div className="mb-6 overflow-hidden bg-[#f5f2eb]">
                 <ServiceDrawing index={i} />
               </div>
               <h3 className="text-[27px] leading-tight font-semibold tracking-[-0.025em] lg:text-[30px]">{name}</h3>
@@ -285,7 +278,7 @@ export default function App() {
 
       <dialog ref={gallery} aria-labelledby="gallery-title" onClose={() => galleryTrigger.current?.focus()} className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-auto bg-paper p-4 text-graphite backdrop:bg-black/75 sm:p-6">
         <div className="mb-4 flex items-center justify-between gap-3">
-          <div><p className={`${label} text-bronze`}>Iliustracinis pavyzdys</p><h2 id="gallery-title" className="text-xl font-semibold">{projects[project].name}</h2></div>
+          <div><p className={`${label} text-bronze`}>Atliktas darbas</p><h2 id="gallery-title" className="text-xl font-semibold">{projects[project].name}</h2></div>
           <button type="button" autoFocus onClick={() => gallery.current?.close()} aria-label="Uždaryti nuotrauką" className="grid size-11 shrink-0 place-items-center border border-line hover:bg-stone"><Icon name="close" /></button>
         </div>
         <div className="relative h-[min(63dvh,560px)] bg-graphite"><Photo key={project} src={projects[project].image} alt={projects[project].name} /></div>
